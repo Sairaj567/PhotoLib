@@ -36,4 +36,37 @@ export default function RandomPage() {
   if (isLoading) return <div className="container">Loading memories...</div>;
 
   return (
+    <main className={styles.main}>
+      <div className={styles.container}>
+        <h1 className={styles.title}>Random Memory</h1>
+
+        <div className={styles.actions}>
+          <button onClick={pickRandom} className="btn-primary">
+            {currentPhoto ? 'Another Memory' : 'Show Me a Memory'}
+          </button>
+        </div>
+
+        {currentPhoto && (
+          <div className={styles.card}>
+            <img
+              src={`/api/image?id=${currentPhoto.id}`}
+              alt="Random memory"
+              className={styles.image}
+              onClick={() => setCurrentPhoto(currentPhoto)}
+            />
+          </div>
+        )}
+
+        {currentPhoto && (
+          <PhotoModal
+            photo={currentPhoto}
+            onClose={() => setCurrentPhoto(null)}
+            onUpdate={(id, meta) => {
+              // Handle update
+            }}
+          />
+        )}
+      </div>
+    </main>
+  );
 }
