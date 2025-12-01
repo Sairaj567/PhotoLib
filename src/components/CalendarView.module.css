@@ -1,0 +1,104 @@
+.calendar {
+  background: var(--color-card-bg);
+  border-radius: 20px;
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-card);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.header h2 {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+}
+
+.header button {
+  font-size: 1.5rem;
+  color: var(--color-text);
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.header button:hover {
+  background: var(--color-bg);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--spacing-xs);
+}
+
+.dayHeader {
+  text-align: center;
+  font-weight: 600;
+  color: var(--color-text);
+  opacity: 0.6;
+  padding-bottom: var(--spacing-xs);
+}
+
+.day {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  padding: 4px;
+  cursor: pointer;
+  position: relative;
+  background: var(--color-bg);
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+
+.day:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-soft);
+  z-index: 1;
+}
+
+.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.dateNumber {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  z-index: 2;
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.7);
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.hasPhotos .preview {
+  width: 100%;
+  height: 100%;
+}
+
+.preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.count {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 10px;
+}
