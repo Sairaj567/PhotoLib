@@ -3,24 +3,24 @@ import { google } from 'googleapis';
 // Scope for reading and editing file properties
 const SCOPES = ['https://www.googleapis.com/auth/drive'];
 
-if (!process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL || !process.env.GOOGLE_PRIVATE_KEY || !process.env.GOOGLE_DRIVE_FOLDER_ID) {
-  throw new Error('Missing Google Drive environment variables');
-}
+const getDriveClient = () => {
+  const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
+  const key = process.env.GOOGLE_PRIVATE_KEY;
 
-const auth = new google.auth.GoogleAuth({
-  credentials: {
-    client_email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
-    private_key: process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
-  },
-  scopes: SCOPES,
-});
+  if (!email || !key) {
+    throw new Error('Missing Google Drive environment variables');
+  }
 
-const drive = google.drive({ version: 'v3', auth });
+  const auth = new google.auth.GoogleAuth({
+    credentials: {
+      client_email: email,
+      private_key: key.replace(/\\n/g, '\n'),
+    },
+    scopes: SCOPES,
+  });
 
-// Debug logging
-console.log('Initializing Google Drive client...');
-console.log('Email:', process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL);
-console.log('Key length:', process.env.GOOGLE_PRIVATE_KEY?.length);
+  return google.drive({ version: 'v3', auth });
+};
 
 export interface Photo {
   id: string;
@@ -87,6 +87,8 @@ export async function listPhotos(): Promise<Photo[]> {
 }
 
 async function getAllFilesRecursively(folderId: string): Promise<Photo[]> {
+  const drive = getDriveClient();
+
   // 1. Get photos in this folder
   const photoResPromise = drive.files.list({
     q: `'${folderId}' in parents and mimeType contains 'image/' and trashed = false`,
@@ -123,6 +125,7 @@ async function getAllFilesRecursively(folderId: string): Promise<Photo[]> {
 }
 
 export async function getFileStream(fileId: string) {
+  const drive = getDriveClient();
   try {
     const response = await drive.files.get(
       { fileId, alt: 'media' },
@@ -136,6 +139,7 @@ export async function getFileStream(fileId: string) {
 }
 
 export async function updatePhotoMetadata(fileId: string, metadata: { customDate?: string; caption?: string }) {
+  const drive = getDriveClient();
   try {
     await drive.files.update({
       fileId,
